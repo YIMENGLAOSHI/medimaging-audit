@@ -1,6 +1,66 @@
 {
   "repo": "medimaging-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "合成层测量链结论。全部取自 docs/RESULTS.md（日期 2026-12-22，seed=20261222，trials=20）；厂商优劣结论不在本仓可断言范围。",
+  "claims": [
+    {
+      "id": "cm1-j1-pc-zeff",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 0.64,
+      "unit": "%",
+      "reconciled": true,
+      "deviation_pct": 0.64,
+      "tolerance_pct": 5.0,
+      "derivation": "J1 判据 ≤5%，实测 0.64%；seed=20261222, trials=20（第 9 行）",
+      "can_be_quoted": true,
+      "quote_scope": "仅证明「原子序数分离误差」指标在合成层有效，不构成任何厂商优劣结论"
+    },
+    {
+      "id": "cm1-j1b-class-acc",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 100,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "J1b 判据 ≥90%，实测 100%（60/60 全部正确）（第 10 行）",
+      "can_be_quoted": true,
+      "quote_scope": "合成层三材料分类；不外推真实设备系统差"
+    },
+    {
+      "id": "cm1-j3-de-zeff",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 1.5,
+      "unit": "%",
+      "reconciled": true,
+      "deviation_pct": 1.5,
+      "tolerance_pct": 15.0,
+      "derivation": "J3 判据 ≤15%，实测 1.5%（第 12 行）",
+      "can_be_quoted": true,
+      "quote_scope": "同上；PC 0.64% < DE 1.5% ≪ EIG 不可分，负对照按教科书结构性质成立"
+    },
+    {
+      "id": "united-90pct-crosscaliber",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 90,
+      "unit": "%",
+      "reconciled": false,
+      "derivation": "M-01 联影「剂量降低 90%」缺对照口径，判跨口径不可比（第 31 行）",
+      "can_be_quoted": false,
+      "note": "审计结论是「无法比较」，不是「数字造假」；不得把 90% 当作已核实的降剂量幅度引用"
+    },
+    {
+      "id": "cm1-j4-power-gap",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "J4：合成层 σ=0.66% → 5% 非劣界值下 n=1，属不可信外推（第 37 行）。真实非劣判定须三家设备统一 phantom 实测后重算 n，当前不具备。"
+    }
+  ],
+  "unregistered_note": "PREREGISTRATION.md 的 §5%/≥95% 为判据非结果，不登记。"
 }
