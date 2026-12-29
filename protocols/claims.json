@@ -1,7 +1,7 @@
 {
   "repo": "medimaging-audit",
   "protocols_version": "v0.4.2",
-  "note": "合成层测量链结论。全部取自 docs/RESULTS.md（日期 2026-12-22，seed=20261222，trials=20）；厂商优劣结论不在本仓可断言范围。",
+  "note": "合成层测量链结论。全部取自 docs/RESULTS.md（日期 2026-12-22，seed=20261222，trials=20）；厂商优劣结论不在本仓可断言范围。 另：审计方法 J1b（三分类正确率 ≥90%，合成层 PC 材料）与 external/PREREGISTRATION.md J2（每设备三分类 ≥95%）是不同对象、不是同一判据的两个阈值，读的时候不要混为一处口径冲突。",
   "claims": [
     {
       "id": "cm1-j1-pc-zeff",
@@ -60,6 +60,24 @@
       "kind": "general",
       "evidence": "docs/RESULTS.md",
       "note": "J4：合成层 σ=0.66% → 5% 非劣界值下 n=1，属不可信外推（第 37 行）。真实非劣判定须三家设备统一 phantom 实测后重算 n，当前不具备。"
+    },
+    {
+      "id": "siemens-70pct-crosscaliber-clean",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 70,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "M-04 西门子「剂量降低 70%」声明了对照（vs 传统 CT），口径完整，第 32 行判「干净」",
+      "can_be_quoted": false,
+      "note": "口径完整不等于可横向比较：仍跨设备协议，不得把 70% 与联影 90% 直接比大小。此条与 united-90pct-crosscaliber 成对登记——只记不利判定、不记有利判定，台账本身就是选择性登记"
+    },
+    {
+      "id": "medimaging-crosscaliber-violations-2",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "跨口径违规 2 条（M-01 联影 90%、M-03 联影低剂量），M-04 口径完整不计入（第 31–32 行）。计数是判定结果，不是判据。"
     }
   ],
   "unregistered_note": "PREREGISTRATION.md 的 §5%/≥95% 为判据非结果，不登记。"
