@@ -27,7 +27,19 @@
       "reconciled": true,
       "derivation": "J1b 判据 ≥90%，实测 100%（60/60 全部正确）（第 10 行）",
       "can_be_quoted": true,
-      "quote_scope": "合成层三材料分类；不外推真实设备系统差"
+      "quote_scope": "合成层三材料分类；不外推真实设备系统差",
+      "proportion": {
+        "k": 60,
+        "n": 60,
+        "maps_to_value": "direct",
+        "ci_on": "rate",
+        "ci_method": "clopper-pearson",
+        "ci95": [
+          95.13,
+          100
+        ]
+      },
+      "note": "proportion.ci95 为本仓按 Clopper-Pearson 精确区间复算，原文只给「实测 100%（60/60）」，未给区间；60/60 的 95% 单侧下界 95.13% 仍高于 J1b 判据 90%，判据成立不依赖区间写法。"
     },
     {
       "id": "cm1-j3-de-zeff",
