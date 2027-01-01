@@ -1,136 +1,160 @@
 {
- "repo": "medimaging-audit",
- "protocols_version": "v0.4.2",
- "note": "合成层测量链结论。全部取自 docs/RESULTS.md（日期 2026-12-22，seed=20261222，trials=20）；厂商优劣结论不在本仓可断言范围。 另：审计方法 J1b（三分类正确率 ≥90%，合成层 PC 材料）与 external/PREREGISTRATION.md J2（每设备三分类 ≥95%）是不同对象、不是同一判据的两个阈值，读的时候不要混为一处口径冲突。",
- "claims": [
-  {
-   "id": "cm1-j1-pc-zeff",
-   "kind": "quant_claim",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "value": 0.64,
-   "unit": "%",
-   "reconciled": true,
-   "deviation_pct": 0.64,
-   "tolerance_pct": 5.0,
-   "derivation": "J1 判据 ≤5%，实测 0.64%；seed=20261222, trials=20（第 9 行）",
-   "can_be_quoted": true,
-   "quote_scope": "仅证明「原子序数分离误差」指标在合成层有效，不构成任何厂商优劣结论"
-  },
-  {
-   "id": "cm1-j1b-class-acc",
-   "kind": "quant_claim",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "value": 100,
-   "unit": "%",
-   "reconciled": true,
-   "derivation": "J1b 判据 ≥90%，实测 100%（60/60 全部正确）（第 10 行）",
-   "can_be_quoted": true,
-   "quote_scope": "合成层三材料分类；不外推真实设备系统差",
-   "proportion": {
-    "k": 60,
-    "n": 60,
-    "maps_to_value": "direct",
-    "ci_on": "rate",
-    "ci_method": "clopper-pearson",
-    "ci95": [
-     95.13,
-     100
-    ]
-   },
-   "note": "proportion.ci95 为本仓按 Clopper-Pearson 精确区间复算，原文只给「实测 100%（60/60）」，未给区间；60/60 的 95% 单侧下界 95.13% 仍高于 J1b 判据 90%，判据成立不依赖区间写法。"
-  },
-  {
-   "id": "cm1-j3-de-zeff",
-   "kind": "quant_claim",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "value": 1.5,
-   "unit": "%",
-   "reconciled": true,
-   "deviation_pct": 1.5,
-   "tolerance_pct": 15.0,
-   "derivation": "J3 判据 ≤15%，实测 1.5%（第 12 行）",
-   "can_be_quoted": true,
-   "quote_scope": "同上；PC 0.64% < DE 1.5% ≪ EIG 不可分，负对照按教科书结构性质成立"
-  },
-  {
-   "id": "united-90pct-crosscaliber",
-   "kind": "quant_claim",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "value": 90,
-   "unit": "%",
-   "reconciled": false,
-   "derivation": "M-01 联影「剂量降低 90%」缺对照口径，判跨口径不可比（第 31 行）",
-   "can_be_quoted": false,
-   "note": "审计结论是「无法比较」，不是「数字造假」；不得把 90% 当作已核实的降剂量幅度引用"
-  },
-  {
-   "id": "cm1-j4-power-gap",
-   "kind": "general",
-   "evidence": "docs/RESULTS.md",
-   "note": "J4：合成层 σ=0.66% → 5% 非劣界值下 n=1，属不可信外推（第 37 行）。真实非劣判定须三家设备统一 phantom 实测后重算 n，当前不具备。"
-  },
-  {
-   "id": "siemens-70pct-crosscaliber-clean",
-   "kind": "quant_claim",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "value": 70,
-   "unit": "%",
-   "reconciled": true,
-   "derivation": "M-04 西门子「剂量降低 70%」声明了对照（vs 传统 CT），口径完整，第 32 行判「干净」",
-   "can_be_quoted": false,
-   "note": "口径完整不等于可横向比较：仍跨设备协议，不得把 70% 与联影 90% 直接比大小。此条与 united-90pct-crosscaliber 成对登记——只记不利判定、不记有利判定，台账本身就是选择性登记"
-  },
-  {
-   "id": "medimaging-crosscaliber-violations-2",
-   "kind": "general",
-   "evidence": "docs/RESULTS.md",
-   "note": "跨口径违规 2 条（M-01 联影 90%、M-03 联影低剂量），M-04 口径完整不计入（第 31–32 行）。计数是判定结果，不是判据。"
-  },
-  {
-   "id": "cm1-j1b-exceeds-threshold",
-   "kind": "stat_test",
-   "evidence": "docs/RESULTS.md",
-   "source_date": "2026-12-22",
-   "multiplicity": {
-    "method": "none",
-    "n_tests": 1
-   },
-   "power": {
-    "n_per_group": 60,
-    "mde": 8.624,
-    "note": "单臂 60 例。MDE 由本仓按精确二项反算（p0=0.90、单侧 alpha=0.05、power=0.8）：临界值 k=59、实际检验水平 1.38%，检出 80% 所需真实正确率 98.624%，即 8.624pp。原文未给 MDE"
-   },
-   "leak_status": "answered",
-   "stat_report": {
-    "alpha": 0.05,
-    "point": 10.0,
-    "mde_abs": 8.624,
-    "ci": {
-     "method": "Clopper-Pearson exact, shifted by p0 into a difference",
-     "level": 0.95,
-     "lower": 5.13,
-     "upper": 10.0
+  "repo": "medimaging-audit",
+  "protocols_version": "v0.4.2",
+  "note": "合成层测量链结论。全部取自 docs/RESULTS.md（日期 2026-12-22，seed=20261222，trials=20）；厂商优劣结论不在本仓可断言范围。 另：审计方法 J1b（三分类正确率 ≥90%，合成层 PC 材料）与 external/PREREGISTRATION.md J2（每设备三分类 ≥95%）是不同对象、不是同一判据的两个阈值，读的时候不要混为一处口径冲突。",
+  "claims": [
+    {
+      "id": "cm1-j1-pc-zeff",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 0.64,
+      "unit": "%",
+      "reconciled": true,
+      "deviation_pct": 0.64,
+      "tolerance_pct": 5.0,
+      "derivation": "J1 判据 ≤5%，实测 0.64%；seed=20261222, trials=20（第 9 行）",
+      "can_be_quoted": true,
+      "quote_scope": "仅证明「原子序数分离误差」指标在合成层有效，不构成任何厂商优劣结论"
     },
-    "test": {
-     "name": "exact binomial one-sided against p0=0.90",
-     "method": "exact_binomial",
-     "k": 60,
-     "n": 60,
-     "p0": 0.9,
-     "p_value": 0.001797
+    {
+      "id": "cm1-j1b-class-acc",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 100,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "J1b 判据 ≥90%，实测 100%（60/60 全部正确）（第 10 行）",
+      "can_be_quoted": true,
+      "quote_scope": "合成层三材料分类；不外推真实设备系统差",
+      "proportion": {
+        "k": 60,
+        "n": 60,
+        "maps_to_value": "direct",
+        "ci_on": "rate",
+        "ci_method": "clopper-pearson",
+        "ci95": [
+          95.13,
+          100
+        ]
+      },
+      "note": "proportion.ci95 为本仓按 Clopper-Pearson 精确区间复算，原文只给「实测 100%（60/60）」，未给区间；60/60 的 95% 单侧下界 95.13% 仍高于 J1b 判据 90%，判据成立不依赖区间写法。"
+    },
+    {
+      "id": "cm1-j3-de-zeff",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 1.5,
+      "unit": "%",
+      "reconciled": true,
+      "deviation_pct": 1.5,
+      "tolerance_pct": 15.0,
+      "derivation": "J3 判据 ≤15%，实测 1.5%（第 12 行）",
+      "can_be_quoted": true,
+      "quote_scope": "同上；PC 0.64% < DE 1.5% ≪ EIG 不可分，负对照按教科书结构性质成立"
+    },
+    {
+      "id": "united-90pct-crosscaliber",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 90,
+      "unit": "%",
+      "reconciled": false,
+      "derivation": "M-01 联影「剂量降低 90%」缺对照口径，判跨口径不可比（第 31 行）",
+      "can_be_quoted": false,
+      "note": "审计结论是「无法比较」，不是「数字造假」；不得把 90% 当作已核实的降剂量幅度引用"
+    },
+    {
+      "id": "cm1-j4-power-gap",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "J4：合成层 σ=0.66% → 5% 非劣界值下 n=1，属不可信外推（第 37 行）。真实非劣判定须三家设备统一 phantom 实测后重算 n，当前不具备。"
+    },
+    {
+      "id": "siemens-70pct-crosscaliber-clean",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 70,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "M-04 西门子「剂量降低 70%」声明了对照（vs 传统 CT），口径完整，第 32 行判「干净」",
+      "can_be_quoted": false,
+      "note": "口径完整不等于可横向比较：仍跨设备协议，不得把 70% 与联影 90% 直接比大小。此条与 united-90pct-crosscaliber 成对登记——只记不利判定、不记有利判定，台账本身就是选择性登记"
+    },
+    {
+      "id": "medimaging-crosscaliber-violations-2",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "跨口径违规 2 条（M-01 联影 90%、M-03 联影低剂量），M-04 口径完整不计入（第 31–32 行）。计数是判定结果，不是判据。"
+    },
+    {
+      "id": "cm1-j1b-exceeds-threshold",
+      "kind": "stat_test",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "multiplicity": {
+        "method": "none",
+        "n_tests": 1
+      },
+      "power": {
+        "n_per_group": 60,
+        "mde": 8.624,
+        "note": "单臂 60 例。MDE 由本仓按精确二项反算（p0=0.90、单侧 alpha=0.05、power=0.8）：临界值 k=59、实际检验水平 1.38%，检出 80% 所需真实正确率 98.624%，即 8.624pp。原文未给 MDE"
+      },
+      "leak_status": "answered",
+      "stat_report": {
+        "alpha": 0.05,
+        "point": 10.0,
+        "mde_abs": 8.624,
+        "ci": {
+          "method": "Clopper-Pearson exact, shifted by p0 into a difference",
+          "level": 0.95,
+          "lower": 5.13,
+          "upper": 10.0
+        },
+        "test": {
+          "name": "exact binomial one-sided against p0=0.90",
+          "method": "exact_binomial",
+          "k": 60,
+          "n": 60,
+          "p0": 0.9,
+          "p_value": 0.001797
+        }
+      },
+      "note": "这是 cm1-j1b-class-acc 同一次测量的检验层，不是第二个实测值：该条记 60/60 与 100%，本条只问「相对 J1b 判据 90% 是否显著」。差值区间由该条的 Clopper-Pearson 95% 区间 [95.13, 100] 减 90 得到；p 值为 P(X>=60 | n=60, p0=0.90) = 0.9^60 = 0.00179701 的精确二项单侧值，非正态近似（正态近似给 0.004912，差 2.73 倍）。leak_status=answered：本检验只用 60 例合成层计数，不涉及任何基准题集，污染问题不适用。",
+      "independence": {
+        "unit": "合成 trial",
+        "unknown_reason": "证据只写「≥90% / 100%（60/60）」合成层三材料分类正确率，未说明 60 例是否来自 60 次独立噪声实现，也未给逐例模拟条件；模拟器共用同一组【假设】材料常数，属参数不确定性而非抽样簇，不能据此填 n_units=60"
+      }
+    },
+    {
+      "id": "cm1-j2-eig-negative-control",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 100,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "J2 判据「EIG 负对照 UNRESOLVED 20/20」，实测 20/20，PASS（第 11 行）",
+      "can_be_quoted": true,
+      "quote_scope": "仅证明合成层负对照成立：EIG 两行退化时应判不可分，实测 20 次全部如实报告 UNRESOLVED；不构成 EIG 与其他探测器的优劣结论",
+      "proportion": {
+        "k": 20,
+        "n": 20,
+        "maps_to_value": "direct",
+        "ci_on": "rate",
+        "ci_method": "clopper-pearson",
+        "ci95": [
+          86.09,
+          100
+        ]
+      },
+      "note": "这一条是负对照（negative control），不是性能指标：「成立」指指标没有把不可分的情况误报成可分，不指 EIG 分辨率高。proportion.ci95 按门禁既定口径（Clopper-Pearson **单侧** 95% 下界，cp_lower(20)=0.05^(1/20)=86.0892%）填写，原文只给「20/20」未给区间；若按双侧 95% 精确区间下界则为 83.1567%，两者差 2.9325pp（见 docs/116）。判据要求 20 次全部 UNRESOLVED，不依赖区间写法。"
     }
-   },
-   "note": "这是 cm1-j1b-class-acc 同一次测量的检验层，不是第二个实测值：该条记 60/60 与 100%，本条只问「相对 J1b 判据 90% 是否显著」。差值区间由该条的 Clopper-Pearson 95% 区间 [95.13, 100] 减 90 得到；p 值为 P(X>=60 | n=60, p0=0.90) = 0.9^60 = 0.00179701 的精确二项单侧值，非正态近似（正态近似给 0.004912，差 2.73 倍）。leak_status=answered：本检验只用 60 例合成层计数，不涉及任何基准题集，污染问题不适用。",
-   "independence": {
-    "unit": "合成 trial",
-    "unknown_reason": "证据只写「≥90% / 100%（60/60）」合成层三材料分类正确率，未说明 60 例是否来自 60 次独立噪声实现，也未给逐例模拟条件；模拟器共用同一组【假设】材料常数，属参数不确定性而非抽样簇，不能据此填 n_units=60"
-   }
-  }
- ],
- "unregistered_note": "external/PREREGISTRATION.md 的 5%/≥95% 为判据非结果，不登记。ledger/claims.csv 是被审计对象宣称台账（M-01–M-11），只登记产生了跨口径可比性判定的三条（M-01 联影 90%、M-03 低剂量、M-04 西门子 70%）；其余未登记且不作结论：M-02 商业化家数（第三家，E2 但无可比基准）、M-05 价格差 1/3–1/2（E0，无权威口径）、M-06 MRI 7T（E0，公开渠道未找到）、M-08/M-10/M-11 监管获批状态（E2，属状态非量化结论）、M-09 uMR Jupiter 5T 累计订单 70000 套（E2，口径为累计订单而非装机，本仓未核验交付记录，引用须显式区分订单与装机）。上述条目保留在 ledger/claims.csv 原位，本仓审计范围是 Z_eff/剂量口径，不代其背书。"
+  ],
+  "unregistered_note": "external/PREREGISTRATION.md 的 5%/≥95% 为判据非结果，不登记。ledger/claims.csv 是被审计对象宣称台账（M-01–M-11），只登记产生了跨口径可比性判定的三条（M-01 联影 90%、M-03 低剂量、M-04 西门子 70%）；其余未登记且不作结论：M-02 商业化家数（第三家，E2 但无可比基准）、M-05 价格差 1/3–1/2（E0，无权威口径）、M-06 MRI 7T（E0，公开渠道未找到）、M-08/M-10/M-11 监管获批状态（E2，属状态非量化结论）、M-09 uMR Jupiter 5T 累计订单 70000 套（E2，口径为累计订单而非装机，本仓未核验交付记录，引用须显式区分订单与装机）。上述条目保留在 ledger/claims.csv 原位，本仓审计范围是 Z_eff/剂量口径，不代其背书。"
 }
