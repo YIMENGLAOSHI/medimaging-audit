@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,8 +16,8 @@
 
 ## 扫描范围
 
-本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 26 条量化表述候选
-（Markdown 24 条，台账 2 条）。
+本次扫描 6 个 Markdown 文件、2 个表格/JSON 台账文件，共命中 28 条量化表述候选
+（Markdown 25 条，台账 3 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
@@ -37,6 +41,7 @@
 | `docs/审计方法.md:18` | Markdown | stat_test | pct | \| **J1b** \| PC 三材料（碘 53/钙 20/软组织 7.42）分类正确率 ≥ **90%** \| 两基模型对钙是近似【假设】，压力测试 \| PASS（实测 100%... |
 | `docs/审计方法.md:20` | Markdown | stat_test | pct | \| **J3** \| DE Z_eff 相对误差 ≤ **15%** \| 双能弱于光子计数的教科书预期 \| PASS（实测 1.5%） \| |
 | `docs/审计方法.md:21` | Markdown | agent_eval | pct | \| **J4** \| 功效分析：5% 非劣所需每设备模体数 n \| 真实数据需求量（正态近似） \| n=1 @合成σ=0.66%（合成层噪声远小于 5% 界值；真实瓶颈是设备间系... |
+| `docs/审计方法.md:36` | Markdown | stat_test | magnitude | **C-M1 台账结果**：11 条；E0=3（价格差/7T/基准缺失）、E1=1、E2=7；违规 2 条 |
 | `docs/审计方法.md:37` | Markdown | stat_test | pct,compare | ——联影 M-01「剂量降低 90%」与 M-03「低剂量」均**缺对照口径** → 跨口径不可比（西门子 M-04 声明了 vs 传统 CT，干净）。 |
 | `docs/审计方法.md:41` | Markdown | stat_test | pct | - **主判据**：国产 vs 进口 Z 分离误差差 ≤ **5%** = 非劣（立项书原判据，不动） |
 | `docs/审计方法.md:43` | Markdown | agent_eval | pct | - 每设备模体数：用真实 σ 替换合成 σ 后按 J4 公式重算（当前合成 σ 0.66% → n=1 不可信，真实 σ 预计更大） |
@@ -46,6 +51,7 @@
 | `external/PREREGISTRATION.md:37` | Markdown | stat_test | pct | C-M1 已验证测量链（PC 0.64% / DE 1.5% / EIG 不可分，负对照 20/20）。 |
 | `ledger/claims.csv:2` | 台账 | stat_test | pct,compare | uCT Ultima 0.2mm 超高分辨率、辐射剂量最高降低 90% |
 | `ledger/claims.csv:5` | 台账 | stat_test | pct,compare | 光子计数 CT 临床对比传统 CT 剂量降低 70% 以上 |
+| `ledger/claims.csv:10` | 台账 | stat_test | magnitude | uMR Jupiter 5T 累计订单超 7 万套 |
 
 
 ## 怎么处理每一条
@@ -85,5 +91,5 @@
 
 ## 当前状态
 
-26 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+28 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
